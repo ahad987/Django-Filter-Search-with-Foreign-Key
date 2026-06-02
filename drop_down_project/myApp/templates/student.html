@@ -1,0 +1,157 @@
+{% extends 'inc/base.html' %}
+
+
+{% block main %}
+    
+<head>
+    <style>
+    table {
+      font-family: Arial, Helvetica, sans-serif;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    
+    td, th {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    
+    tr:nth-child(even){background-color: #f2f2f2;}
+    
+    tr:hover {background-color: #ddd;}
+    
+    th {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      text-align: left;
+      background-color: #bd8080;
+      color: white;
+    }
+
+    /* Select Option */
+    /*the container must be positioned relative:*/
+.custom-select {
+  position: relative;
+  font-family: Arial;
+}
+
+.custom-select select {
+  display: none; /*hide original SELECT element:*/
+}
+
+.select-selected {
+  background-color: DodgerBlue;
+}
+
+/*style the arrow inside the select element:*/
+.select-selected:after {
+  position: absolute;
+  content: "";
+  top: 14px;
+  right: 10px;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-color: #fff transparent transparent transparent;
+}
+
+/*point the arrow upwards when the select box is open (active):*/
+.select-selected.select-arrow-active:after {
+  border-color: transparent transparent #fff transparent;
+  top: 7px;
+}
+
+/*style the items (options), including the selected item:*/
+.select-items div,.select-selected {
+  color: #ffffff;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+/*style items (options):*/
+.select-items {
+  position: absolute;
+  background-color: DodgerBlue;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 99;
+}
+
+/*hide the items when the select box is closed:*/
+.select-hide {
+  display: none;
+}
+
+.select-items div:hover, .same-as-selected {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+
+    </style>
+    </head>
+    <body>
+
+
+    
+    <h1>Student List</h1>
+
+    <form method="get">
+        <select name="filter_data">
+            <option value="">All</option>
+        {% for d in dept_data %}
+
+            <option value="{{d.id}}" 
+            {% if filter_option == d.id %}
+                selected
+            {% endif %}
+                >{{d.name}}</option>
+            
+        {% endfor %}
+        </select>
+        <button type="submit">OK</button>
+        <a href="{% url 'student' %}">Clear</a>        
+    </form>
+<p></p>
+    <form method="get">
+        <input type="text" placeholder="Search.." name="search">
+        <button type="submit">Search</button>
+    </form>
+
+    
+    {% if search_data %}
+      <p>You search by <b><u>{{search_data}}</b></u></p>
+    {% endif %}
+      
+
+    <p></p>
+    
+    <table>
+      <tr>
+        <th>Student Name</th>
+        <th>Age</th>
+        <th>Department</th>
+        <th>Photo</th>
+      </tr>
+
+    {% for s in s_data %}
+
+    <tr>
+        <td>{{s.name}}</td>
+        <td>{{s.age}}</td>
+        <td>{{s.department}}</td>
+        <td><img src="{{s.photo.url}}" height="100"></td>
+    </tr>
+    
+    {% endfor %}
+      
+    </table>
+    
+    </body>
+    
+{% endblock main %}
+
+    

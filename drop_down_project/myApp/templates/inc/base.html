@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .container {
+        display: grid;
+        grid-template-areas:
+          'header header'
+          'menu content'
+          'footer footer';
+        grid-template-columns: 1fr 9fr;
+        gap: 3px;
+        background-color: white;
+        padding: 5px;
+      }
+      .container div {
+        background-color: white;
+        padding: 10px;
+      }
+      .container div.header {
+        grid-area: header;
+        text-align: center;
+        background-color: rgb(134, 164, 194);
+      }
+      {% comment %} .container div.navbar {
+        grid-area: navbar;
+        text-align: center;
+        background-color: rgb(207, 191, 206);
+      } {% endcomment %}
+      .container div.menu {
+        grid-area: menu;
+        background-color: rgb(233, 208, 221);
+      }
+      .container div.content {
+        grid-area: content;
+        background-color: rgb(134, 194, 149);
+      }
+      .container div.footer {
+        grid-area: footer;
+        text-align: center;
+        background-color: rgb(194, 193, 134);
+      }
+
+      // Navbar ====================== //
+
+      
+
+      {% comment %} body {
+        margin: 0;
+        padding: 0;
+      }
+      
+      h2, p {
+        margin: 10px;
+      }
+      
+      ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #333333;
+      }
+      
+      ul li {
+        float: left;
+        border-right:1px solid #bbbbbb;
+      }
+      
+      ul li:last-child {
+        border-right: none;
+      }
+      
+      ul li a {
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+      }
+      
+      ul li a:hover:not(.active) {
+        background-color: #111111;
+      }
+      
+      ul li a.active {
+        background-color: #04AA6D;
+      } {% endcomment %}
+
+      
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h2>My Header</h2>
+      </div>
+
+      {% comment %} <div class="navbar">
+        <ul>
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+      </div> {% endcomment %}
+
+      <div class="menu">
+        <a href="{% url 'home' %}">Home</a><br />
+        <a href="{% url 'student' %}">Student</a><br />
+        <a href="#">Teacher</a><br />
+        <a href="#">Deartment</a>
+      </div>
+      <div class="content">
+        
+        {% block main %}
+            
+        {% endblock main %}
+            
+      </div>
+      <div class="footer">
+        <h4>Footer</h4>
+      </div>
+    </div>
+  </body>
+</html>
